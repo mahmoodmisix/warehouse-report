@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گزارش هوشمند انبار - شرکت درین</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --success-gradient: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            --danger-gradient: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
+            --warning-gradient: linear-gradient(135deg, #ffd93d 0%, #ff9a3d 100%);
+            --info-gradient: linear-gradient(135deg, #17a2b8 0%, #138496 100%);
+        }
+        
+        body {
+            background: var(--primary-gradient);
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-gradient {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-card {
+            transition: all 0.3s ease;
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .purchase-badge {
+            background: var(--success-gradient);
+            color: white;
+        }
+        
+        .sale-badge {
+            background: var(--danger-gradient);
+            color: white;
+        }
+        
+        .stock-badge {
+            background: var(--warning-gradient);
+            color: white;
+        }
+        
+        .year-header {
+            background: var(--primary-gradient);
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .transaction-item {
+            transition: all 0.3s ease;
+            border-radius: 10px;
+        }
+        
+        .transaction-item:hover {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <!-- هدر اصلی -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <div class="glass-card p-5 text-center">
+                    <div class="mb-4">
+                        <i class="bi bi-graph-up-arrow display-1 header-gradient"></i>
+                    </div>
+                    <h1 class="display-4 fw-bold header-gradient mb-3">گزارش هوشمند انبار</h1>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="d-flex justify-content-center gap-4 flex-wrap">
+                                <span class="badge bg-primary fs-6 p-3">
+                                    <i class="bi bi-building me-2"></i>شرکت: درین
+                                </span>
+                                <span class="badge bg-success fs-6 p-3">
+                                    <i class="bi bi-box-seam me-2"></i>کالا: فازمتر
+                                </span>
+                                <span class="badge bg-warning fs-6 p-3">
+                                    <i class="bi bi-calendar-range me-2"></i>آخرین بروزرسانی: امروز
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- کارت‌های آماری -->
+        <div class="row mb-5">
+            <div class="col-md-3 mb-4">
+                <div class="stat-card glass-card p-4 text-center">
+                    <i class="bi bi-cart-plus-fill display-4 text-success mb-3"></i>
+                    <h3 class="text-success fw-bold">۱۱ عدد</h3>
+                    <p class="text-muted">جمع خریدهای ۱۴۰۴</p>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-success" style="width: 75%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card glass-card p-4 text-center">
+                    <i class="bi bi-cart-dash-fill display-4 text-danger mb-3"></i>
+                    <h3 class="text-danger fw-bold">۰ عدد</h3>
+                    <p class="text-muted">جمع خروج‌های ۱۴۰۴</p>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-danger" style="width: 10%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card glass-card p-4 text-center">
+                    <i class="bi bi-cart-plus-fill display-4 text-info mb-3"></i>
+                    <h3 class="text-info fw-bold">۵ عدد</h3>
+                    <p class="text-muted">جمع خریدهای ۱۴۰۳</p>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-info" style="width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="stat-card glass-card p-4 text-center">
+                    <i class="bi bi-cart-dash-fill display-4 text-warning mb-3"></i>
+                    <h3 class="text-warning fw-bold">۵ عدد</h3>
+                    <p class="text-muted">جمع خروج‌های ۱۴۰۳</p>
+                    <div class="progress" style="height: 8px;">
+                        <div class="progress-bar bg-warning" style="width: 50%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- سال ۱۴۰۴ -->
+            <div class="col-lg-6 mb-4">
+                <div class="glass-card overflow-hidden">
+                    <div class="year-header text-white p-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-rocket-takeoff display-6 me-3"></i>
+                            <div>
+                                <h3 class="mb-1 fw-bold">آمار سال ۱۴۰۴</h3>
+                                <p class="mb-0 opacity-75">آمار به‌روز و فعال</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <!-- موجودی ابتدایی -->
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 bg-light rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="stock-badge badge p-2 me-3">
+                                    <i class="bi bi-arrow-left-circle"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">موجودی ابتدای دوره</h6>
+                                    <small class="text-muted">۱/۱</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-warning fs-6">۵ عدد</span>
+                        </div>
+
+                        <!-- خریدهای ۱۴۰۴ -->
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="purchase-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-plus"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خرید</h6>
+                                    <small class="text-muted">۲/۱۸</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-success fs-6">۳ عدد</span>
+                        </div>
+
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="purchase-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-plus"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خرید</h6>
+                                    <small class="text-muted">۴/۳۰</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-success fs-6">۳ عدد</span>
+                        </div>
+
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="purchase-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-plus"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خرید</h6>
+                                    <small class="text-muted">۶/۱۹</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-success fs-6">۲ عدد</span>
+                        </div>
+
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="purchase-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-plus"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خرید</h6>
+                                    <small class="text-muted">۷/۱۳</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-success fs-6">۳ عدد</span>
+                        </div>
+
+                        <!-- جمع خریدها -->
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mt-3 bg-success text-white rounded">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-calculator display-6 me-3"></i>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">جمع خریدهای ۱۴۰۴</h6>
+                                    <small>کل خریدهای سال جاری</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-white text-success fs-6">۱۱ عدد</span>
+                        </div>
+
+                        <!-- جمع خروج‌ها -->
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mt-3 bg-danger text-white rounded">
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-calculator display-6 me-3"></i>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">جمع خروج‌های ۱۴۰۴</h6>
+                                    <small>خروج‌های سال جاری</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-white text-danger fs-6">۰ عدد</span>
+                        </div>
+
+                        <!-- نوت -->
+                        <div class="alert alert-warning mt-3 d-flex align-items-center">
+                            <i class="bi bi-info-circle display-6 me-3"></i>
+                            <div>
+                                <strong>توجه:</strong> آمار خروج‌های سال ۱۴۰۴ متعاقباً تکمیل خواهد شد
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- سال ۱۴۰۳ -->
+            <div class="col-lg-6 mb-4">
+                <div class="glass-card overflow-hidden">
+                    <div class="year-header text-white p-4">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-archive display-6 me-3"></i>
+                            <div>
+                                <h3 class="mb-1 fw-bold">آمار سال ۱۴۰۳</h3>
+                                <p class="mb-0 opacity-75">آمار سال گذشته</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <!-- موجودی ابتدایی ۱۴۰۳ -->
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 bg-light rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="stock-badge badge p-2 me-3">
+                                    <i class="bi bi-arrow-left-circle"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">موجودی ابتدای دوره</h6>
+                                    <small class="text-muted">۱/۱</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-warning fs-6">۰ عدد</span>
+                        </div>
+
+                        <!-- خرید ۱۰/۲۳ -->
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="purchase-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-plus"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خرید</h6>
+                                    <small class="text-muted">۱۰/۲۳</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-success fs-6">۵ عدد</span>
+                        </div>
+
+                        <!-- خروج‌های ۱۴۰۳ -->
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="sale-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-dash"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خروج</h6>
+                                    <small class="text-muted">۳/۵</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-danger fs-6">۱ عدد</span>
+                        </div>
+
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="sale-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-dash"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خروج</h6>
+                                    <small class="text-muted">۵/۲۸</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-danger fs-6">۱ عدد</span>
+                        </div>
+
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="sale-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-dash"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خروج</h6>
+                                    <small class="text-muted">۸/۱۰</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-danger fs-6">۱ عدد</span>
+                        </div>
+
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="sale-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-dash"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خروج</h6>
+                                    <small class="text-muted">۱۰/۱۹</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-danger fs-6">۱ عدد</span>
+                        </div>
+
+                        <div class="transaction-item d-flex justify-content-between align-items-center p-3 mb-3 border rounded">
+                            <div class="d-flex align-items-center">
+                                <span class="sale-badge badge p-2 me-3">
+                                    <i class="bi bi-cart-dash"></i>
+                                </span>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">خروج</h6>
+                                    <small class="text-muted">۱۰/۲۲</small>
+                                </div>
+                            </div>
+                            <span class="badge bg-danger fs-6">۱ عدد</span>
+                        </div>
+
+                        <!-- جمع‌بندی -->
+                        <div class="row mt-3">
+                            <div class="col-6">
+                                <div class="bg-success text-white p-3 rounded text-center">
+                                    <i class="bi bi-cart-plus display-6 d-block mb-2"></i>
+                                    <h6 class="mb-1">خریدهای ۱۴۰۳</h6>
+                                    <span class="fw-bold">۵ عدد</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="bg-danger text-white p-3 rounded text-center">
+                                    <i class="bi bi-cart-dash display-6 d-block mb-2"></i>
+                                    <h6 class="mb-1">خروج‌های ۱۴۰۳</h6>
+                                    <span class="fw-bold">۵ عدد</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </
